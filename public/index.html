@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal profissional de candidaturas online. Consulte vagas, crie conta e candidate-se por fases." />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>Candidatura Online — Portal de Vagas</title>
+  <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f5f7fb;--card:#ffffff;--text:#0f172a;--muted:#64748b;--primary:#1e293b;--primary2:#2563eb;--line:#e2e8f0;--danger:#dc2626;--ok:#16a34a;--soft:#f8fafc}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 420px at 15% -10%, rgba(37,99,235,.10), transparent 60%), linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);color:var(--text);-webkit-font-smoothing:antialiased}
+    .wrap{width:min(1160px, calc(100% - 32px));margin:0 auto;padding:20px 0 0}
+    .top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap;background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 100%);color:#fff;padding:14px 18px;border-radius:18px;box-shadow:0 12px 35px rgba(29,78,216,.25)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(18px,2.2vw,22px);color:#fff;letter-spacing:-.02em}
+    .brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:2px solid rgba(255,255,255,.2);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+    .brand small{display:block;font-size:12px;color:rgba(255,255,255,.75);font-weight:600;letter-spacing:0;margin-top:2px}
+    .auth-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .btn{border:none;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;font:inherit;transition:all .2s ease;line-height:1}
+    .btn-primary{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;box-shadow:0 8px 24px rgba(29,78,216,.25)} .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(29,78,216,.3)}
+    .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--text)} .btn-ghost:hover{background:#f8fafc;border-color:#cbd5e1}
+    .top .btn-primary{background:#fff;color:#1d4ed8;box-shadow:0 8px 24px rgba(255,255,255,.15)} .top .btn-primary:hover{box-shadow:0 12px 28px rgba(255,255,255,.22)}
+    .top .btn-ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff} .top .btn-ghost:hover{background:rgba(255,255,255,.18)}
+    .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+    .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+    .sidebar{background:linear-gradient(180deg,#1e3a8a 0%,#1d4ed8 100%);color:#fff;border-radius:20px;padding:22px;position:sticky;top:16px;box-shadow:0 14px 40px rgba(29,78,216,.2)}
+    .sidebar h3{margin:0 0 14px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#bfdbfe}
+    .sidebar-nav{display:flex;flex-direction:column;gap:8px}
+    .sidebar-nav a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;color:#eff6ff;text-decoration:none;font-weight:600;font-size:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);transition:all .2s}
+    .sidebar-nav a:hover{background:rgba(255,255,255,.14);transform:translateX(2px)}
+    .sidebar-card{margin-top:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px}
+    .sidebar-card p{margin:0;font-size:13px;line-height:1.6;color:rgba(239,246,255,.9)}
+    .sidebar-card strong{color:#fff}
+    .main-content{min-width:0}
+    .hero{position:relative;overflow:hidden;min-height:420px;background:#0f172a;color:#fff;padding:clamp(28px,4vw,48px);border-radius:24px;margin-bottom:24px;box-shadow:0 20px 60px rgba(15,23,42,.2);display:flex;align-items:center}
+    .hero-slides{position:absolute;inset:0}.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s ease;transform:scale(1.02)}.hero-slide.active{opacity:1}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,42,.88) 0%,rgba(15,23,42,.72) 45%,rgba(15,23,42,.45) 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;position:relative;width:100%}
+    .hero h1{margin:0 0 12px;font-size:clamp(32px,5vw,54px);line-height:1.06;letter-spacing:-.03em} .hero p{margin:0;max-width:640px;line-height:1.7;color:rgba(255,255,255,.9);font-size:clamp(14px,1.6vw,16px)}
+    .hero-card{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px}
+    .hero-card img{width:100%;height:220px;object-fit:cover;border-radius:14px;display:block}
+    .hero-dots{display:flex;gap:8px;margin-top:18px}.hero-dot{width:10px;height:10px;border-radius:999px;border:none;background:rgba(255,255,255,.35);cursor:pointer;padding:0}.hero-dot.active{background:#fff;width:28px}
+    .card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.5vw,28px);box-shadow:0 10px 35px rgba(15,23,42,.04)}
+    .grid{display:grid;gap:16px}.vagas{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .vaga{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;cursor:pointer;text-align:left;transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;box-shadow:0 2px 8px rgba(15,23,42,.02)}
+    .vaga:hover{border-color:#93c5fd;transform:translateY(-4px);box-shadow:0 16px 36px rgba(37,99,235,.10)}
+    .vaga-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+    .vaga-icon{width:44px;height:44px;border-radius:12px;background:#eff6ff;color:#2563eb;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .vaga-icon svg{width:22px;height:22px}
+    .vaga-img{width:100%;height:170px;object-fit:cover;border-radius:14px;margin-bottom:14px;display:block;background:#e2e8f0}
+    .vaga:hover .vaga-img{filter:saturate(1.03) brightness(0.98)}
+    .vaga h3{margin:0 0 4px;font-size:18px;letter-spacing:-.01em;line-height:1.3}.vaga .area{color:var(--primary2);font-weight:700;font-size:13px;margin-bottom:8px}
+    .meta{display:flex;flex-wrap:wrap;gap:10px 14px;color:var(--muted);font-size:12px;margin-top:12px}
+    .pill{display:inline-block;padding:5px 10px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700;white-space:nowrap}
+    .muted{color:var(--muted)} .hidden{display:none!important}
+    .panel{max-width:760px;margin:0 auto}.panel h2{margin:0 0 6px;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em}.panel p{margin-top:0;color:var(--muted);line-height:1.6}
+    .field{margin-bottom:14px} label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;color:#334155}
+    input,select,textarea{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff;color:var(--text);transition:border-color .15s, box-shadow .15s}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:#93c5fd;box-shadow:0 0 0 4px rgba(37,99,235,.10)}
+    textarea{min-height:110px;resize:vertical}
+    .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}
+    .err{color:var(--danger);font-size:12px;margin-top:6px;min-height:18px}.invalid{border-color:var(--danger)!important}
+    .msg{padding:12px 14px;border-radius:10px;font-size:14px;margin-bottom:14px;line-height:1.5}.msg-err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.msg-ok{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+    .stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0}
+    .step{padding:10px 8px;border-radius:12px;border:1px solid var(--line);background:#f8fafc;font-size:12px;font-weight:700;color:var(--muted);text-align:center}
+    .step.active{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8} .step.done{background:#f0fdf4;border-color:#86efac;color:#166534}
+    .actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+    .upload{border:1px dashed #cbd5e1;background:#f8fafc;border-radius:14px;padding:14px}.file-name{font-size:12px;color:var(--muted);margin-top:8px;word-break:break-word}
+    .preview{width:110px;height:110px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-top:10px}
+    .review{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;line-height:1.8}
+    .footer{margin-top:48px;background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#1d4ed8 140%);color:#e2e8f0;border-radius:24px;padding:32px;box-shadow:0 18px 50px rgba(15,23,42,.15);overflow:hidden;position:relative}
+    .footer::before{content:'';position:absolute;top:-60px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%);pointer-events:none}
+    .footer-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;position:relative}
+    .footer-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;color:#fff;margin-bottom:10px} .footer-brand img{width:40px;height:40px;border-radius:10px;object-fit:cover;border:2px solid rgba(255,255,255,.15)}
+    .footer-desc{font-size:14px;line-height:1.7;color:rgba(226,232,240,.82);margin:0;max-width:320px}
+    .footer h4{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#93c5fd}
+    .footer-links{display:flex;flex-direction:column;gap:10px} .footer-links a{color:rgba(226,232,240,.85);text-decoration:none;font-size:14px;transition:color .2s} .footer-links a:hover{color:#fff}
+    .footer-dev{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px}
+    .footer-dev .name{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.01em} .footer-dev .role{font-size:13px;color:#93c5fd;margin-top:4px}
+    .footer-bottom{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:rgba(226,232,240,.72);position:relative}
+    @media (max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static}.vagas,.row,.stepper,.hero-grid{grid-template-columns:1fr}.full{grid-column:auto}.hero-logo{justify-content:flex-start}}
+    @media (max-width:560px){.wrap{width:min(1160px, calc(100% - 24px));padding-top:14px}.top{padding:12px;border-radius:14px}.btn{width:100%;justify-content:center}.actions .btn{width:100%}.auth-bar{width:100%}.auth-bar .btn{flex:1}.hero{border-radius:20px;padding:24px 18px}.hero-logo img{width:88px;height:88px;border-radius:18px}.card{padding:18px;border-radius:16px}.footer{padding:24px;border-radius:18px}.footer-top{grid-template-columns:1fr;gap:22px}.footer-bottom{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><img src="/logo.jpg" alt="Logótipo"><div>Candidatura Online</div></div>
+      <div class="auth-bar" id="authBar"></div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <h3>Menu</h3>
+        <nav class="sidebar-nav">
+          <a href="#" onclick="showView('vagas');return false;">Vagas Disponíveis</a>
+          <a href="#" onclick="showView('login');return false;">Entrar</a>
+          <a href="#" onclick="showView('register');return false;">Criar Conta</a>
+        </nav>
+        <div class="sidebar-card">
+          <p><strong>Processo por fases</strong><br>Complete cada etapa antes de avançar para a próxima.</p>
+        </div>
+        <div class="sidebar-card">
+          <p><strong>Suporte</strong><br>Candidatura segura e acompanhamento profissional.</p>
+        </div>
+      </aside>
+      <div class="main-content">
+    <section id="viewVagas">
+      <div class="hero" id="hero">
+        <div class="hero-slides" id="heroSlides">
+          <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1400&q=80')"></div>
+          <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80')"></div>
+          <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=80')"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-grid">
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.03em;margin-bottom:14px">PORTAL OFICIAL</div>
+            <h1>Vagas Disponíveis</h1>
+            <p>Selecione uma vaga para iniciar a sua candidatura. Processo simples, seguro e por fases.</p>
+            <div class="hero-dots" id="heroDots">
+              <button class="hero-dot active" aria-label="Slide 1"></button>
+              <button class="hero-dot" aria-label="Slide 2"></button>
+              <button class="hero-dot" aria-label="Slide 3"></button>
+            </div>
+          </div>
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=80" alt="Profissionais africanos a trabalhar">
+            <div style="margin-top:12px;font-size:13px;color:rgba(255,255,255,.82);line-height:1.5">Oportunidades para profissionais comprometidos com o desenvolvimento e a transformação digital.</div>
+          </div>
+        </div>
+      </div>
+      <div id="vagasMsg" class="muted" style="margin-bottom:12px">A carregar...</div>
+      <div class="grid vagas" id="vagasList"></div>
+    </section>
+
+    <section id="viewRegister" class="hidden">
+      <div class="card panel">
+        <h2>Criar Conta</h2>
+        <p>Crie a sua conta para prosseguir com a candidatura. Após o registo, será solicitado o login.</p>
+        <div id="registerMsg"></div>
+        <div class="field"><label for="regName">Nome Completo</label><input id="regName" autocomplete="name"><div class="err" data-err="regName"></div></div>
+        <div class="field"><label for="regEmail">Email</label><input id="regEmail" type="email" autocomplete="email"><div class="err" data-err="regEmail"></div></div>
+        <div class="field"><label for="regPass">Palavra-passe</label><input id="regPass" type="password" autocomplete="new-password"><div class="err" data-err="regPass"></div></div>
+        <div class="field"><label for="regPass2">Confirmar Palavra-passe</label><input id="regPass2" type="password" autocomplete="new-password"><div class="err" data-err="regPass2"></div></div>
+        <div class="actions">
+          <button class="btn btn-ghost" onclick="showView('vagas')">Voltar às vagas</button>
+          <button class="btn btn-primary" id="btnRegister" onclick="register()">Criar Conta</button>
+        </div>
+        <p class="muted" style="margin-top:14px">Já tem conta? <a href="#" onclick="showView('login');return false;">Entrar</a></p>
+      </div>
+    </section>
+
+    <section id="viewLogin" class="hidden">
+      <div class="card panel">
+        <h2>Entrar</h2>
+        <p>Aceda à sua conta para continuar.</p>
+        <div id="loginMsg"></div>
+        <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="email"><div class="err" data-err="loginEmail"></div></div>
+        <div class="field"><label for="loginPass">Palavra-passe</label><input id="loginPass" type="password" autocomplete="current-password"><div class="err" data-err="loginPass"></div></div>
+        <div class="actions">
+          <button class="btn btn-ghost" onclick="showView('vagas')">Voltar às vagas</button>
+          <button class="btn btn-primary" id="btnLogin" onclick="login()">Entrar</button>
+        </div>
+        <p class="muted" style="margin-top:14px">Não tem conta? <a href="#" onclick="showView('register');return false;">Criar conta</a></p>
+      </div>
+    </section>
+
+    <section id="viewApply" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap">
+          <div>
+            <h2 id="applyTitle" style="margin:0 0 4px">Candidatura</h2>
+            <div class="muted" id="applySub"></div>
+          </div>
+          <button class="btn btn-ghost" onclick="cancelApply()">Voltar às vagas</button>
+        </div>
+
+        <div class="stepper" id="stepper"></div>
+        <div id="applyMsg"></div>
+
+        <div id="step1">
+          <h3>Fase 1: Dados Pessoais</h3>
+          <div class="row">
+            <div class="full"><label>Nome Completo *</label><input id="fullName"><div class="err" data-err="fullName"></div></div>
+            <div><label>Data de Nascimento *</label><input id="birthDate" type="date"><div class="err" data-err="birthDate"></div></div>
+            <div><label>Género *</label><select id="gender"><option value="">Selecione...</option><option>Masculino</option><option>Feminino</option><option>Outro</option><option>Prefiro não informar</option></select><div class="err" data-err="gender"></div></div>
+            <div><label>Nacionalidade *</label><input id="nationality"><div class="err" data-err="nationality"></div></div>
+            <div><label>Tipo de Documento *</label><select id="documentType"><option>Bilhete de Identidade</option><option>Passaporte</option><option>Carta de Condução</option><option>Outro</option></select></div>
+            <div><label>Número do Documento *</label><input id="documentNumber"><div class="err" data-err="documentNumber"></div></div>
+          </div>
+        </div>
+
+        <div id="step2" class="hidden">
+          <h3>Fase 2: Contactos e Habilitações</h3>
+          <div class="row">
+            <div><label>Email *</label><input id="email" type="email"><div class="err" data-err="email"></div></div>
+            <div><label>Telefone / WhatsApp *</label><input id="phone"><div class="err" data-err="phone"></div></div>
+            <div class="full"><label>Morada / Endereço *</label><input id="address"><div class="err" data-err="address"></div></div>
+            <div class="full"><label>Nível de Habilitações *</label><select id="educationLevel"><option value="">Selecione...</option><option>Ensino Básico</option><option>Ensino Médio / 12.º ano</option><option>Formação Técnica Profissional</option><option>Licenciatura</option><option>Mestrado</option><option>Doutoramento</option><option>Outro</option></select><div class="err" data-err="educationLevel"></div></div>
+          </div>
+        </div>
+
+        <div id="step3" class="hidden">
+          <h3>Fase 3: Experiência e Motivação</h3>
+          <div class="field"><label>Experiência Relevante *</label><textarea id="experience" placeholder="Descreva a sua experiência profissional ou comunitária."></textarea><div class="err" data-err="experience"></div></div>
+          <div class="field"><label>Motivação / Carta de Interesse *</label><textarea id="motivation" placeholder="Explique porque se candidata e como pode contribuir."></textarea><div class="err" data-err="motivation"></div></div>
+        </div>
+
+        <div id="step4" class="hidden">
+          <h3>Fase 4: Documentos e Submissão</h3>
+          <div class="row">
+            <div class="upload"><label>Fotografia do Candidato *</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><div class="muted" style="font-size:12px;margin-top:6px">JPG/PNG/WEBP, máx. 2MB</div><img id="photoPreview" class="preview hidden" alt="preview"><div class="file-name" id="photoName"></div><div class="err" data-err="photoDataUrl"></div></div>
+            <div class="upload"><label>BI / Passaporte *</label><input id="idDocument" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><div class="muted" style="font-size:12px;margin-top:6px">PDF ou imagem, máx. 5MB</div><div class="file-name" id="idDocumentName"></div><div class="err" data-err="idDocumentDataUrl"></div></div>
+            <div class="upload"><label>Currículo Vitae (CV) *</label><input id="cv" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"><div class="muted" style="font-size:12px;margin-top:6px">PDF ou imagem, máx. 5MB</div><div class="file-name" id="cvName"></div><div class="err" data-err="cvDataUrl"></div></div>
+            <div class="upload"><label>Certificados (opcional)</label><input id="certificates" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"><div class="muted" style="font-size:12px;margin-top:6px">PDF ou imagem, máx. 5MB</div><div class="file-name" id="certificatesName"></div><div class="err" data-err="certificatesDataUrl"></div></div>
+          </div>
+          <div style="margin-top:16px">
+            <h4 style="margin:0 0 8px">Revisão</h4>
+            <div class="review" id="reviewBox"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-ghost" id="prevBtn" onclick="prevStep()">Anterior</button>
+          <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Próxima Fase</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewSuccess" class="hidden">
+      <div class="card panel" style="text-align:center">
+        <h2 style="color:var(--ok)">Candidatura Submetida com Sucesso!</h2>
+        <p>A sua candidatura foi recebida com sucesso. Pode voltar à lista de vagas.</p>
+        <button class="btn btn-primary" onclick="showView('vagas')">Ver vagas</button>
+      </div>
+    </section>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand"><img src="/logo.jpg" alt="Logótipo"><span>Candidatura Online</span></div>
+          <p class="footer-desc">Plataforma digital para candidaturas a vagas, com processo seguro e acompanhamento por fases.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <div class="footer-links">
+            <a href="#" onclick="showView('vagas');return false;">Vagas</a>
+            <a href="#" onclick="showView('login');return false;">Entrar</a>
+            <a href="#" onclick="showView('register');return false;">Criar Conta</a>
+          </div>
+        </div>
+        <div>
+          <h4>Desenvolvimento</h4>
+          <div class="footer-dev">
+            <div class="name">ENG-Mendes</div>
+            <div class="role">Desenvolvimento & Soluções Digitais</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Candidatura Online. Todos os direitos reservados.</div>
+        <div>Desenvolvido por <strong style="color:#fff">ENG-Mendes</strong></div>
+      </div>
+    </footer>
+  </div>
+
+<script>
+const state = { user:null, token:localStorage.getItem('cp_token')||'', vagas:[], selectedVaga:null, step:1, maxStep:1, files:{photoDataUrl:'',photoName:'',idDocumentDataUrl:'',idDocumentName:'',cvDataUrl:'',cvName:'',certificatesDataUrl:'',certificatesName:''} };
+const $ = id => document.getElementById(id);
+const err = (k,m='') => { const e=document.querySelector(`[data-err="${k}"]`); if(e) e.textContent=m; const i=$(k); if(i&&i.classList) i.classList.toggle('invalid',!!m); };
+const clearErrs = () => { document.querySelectorAll('[data-err]').forEach(e=>e.textContent=''); document.querySelectorAll('.invalid').forEach(e=>e.classList.remove('invalid')); };
+const msg = (id, text='', type='err') => { $(id).innerHTML = text ? `<div class="msg ${type==='ok'?'msg-ok':'msg-err'}">${text}</div>` : ''; };
+const api = async (path, opts={}) => {
+  const headers = { ...(opts.headers||{}) };
+  if (state.token) headers.Authorization = `Bearer ${state.token}`;
+  if (opts.body && !(opts.body instanceof FormData)) headers['Content-Type'] = 'application/json';
+  const res = await fetch(path, { ...opts, headers });
+  const data = await res.json().catch(()=>({}));
+  if (!res.ok) throw new Error(data.message || 'Erro no pedido.');
+  return data;
+};
+
+function showView(name){
+  ['vagas','register','login','apply','success'].forEach(v=> $('view'+v.charAt(0).toUpperCase()+v.slice(1)).classList.toggle('hidden', v!==name));
+  renderAuthBar();
+  if(name==='vagas') loadVagas();
+}
+function renderAuthBar(){
+  const b=$('authBar');
+  if(state.user){
+    b.innerHTML = `<span class="muted" style="font-size:13px">Olá, <strong>${state.user.name}</strong></span><button class="btn btn-ghost" onclick="logout()">Sair</button>`;
+  } else {
+    b.innerHTML = `<button class="btn btn-ghost" onclick="showView('login')">Entrar</button><button class="btn btn-primary" onclick="showView('register')">Criar Conta</button>`;
+  }
+}
+
+async function loadMe(){
+  if(!state.token){ renderAuthBar(); return; }
+  try{ const d=await api('/api/auth/me'); state.user=d.user; }catch{ state.token=''; localStorage.removeItem('cp_token'); state.user=null; }
+  renderAuthBar();
+}
+
+function vagaIcon(v){
+  const k=(String(v.area)+' '+String(v.title)).toLowerCase();
+  if(k.includes('digital')||k.includes('arquivo')||k.includes('scan')) return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 8h10M7 12h6"/><path d="M8 20h8"/><path d="M12 18v2"/></svg>`;
+  if(k.includes('saúde')||k.includes('saude')||k.includes('enferm')) return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z"/><path d="M12 8v4m-2-2h4"/></svg>`;
+  if(k.includes('educ')) return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l9-4 9 4-9 4-9-4z"/><path d="M7 8v5c0 1.7 2.2 3 5 3s5-1.3 5-3V8"/><path d="M21 6v6"/></svg>`;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>`;
+}
+
+async function loadVagas(){
+  $('vagasMsg').textContent='A carregar...';
+  try{
+    state.vagas = await api('/api/vagas');
+    $('vagasMsg').textContent = state.vagas.length ? 'Selecione uma vaga para iniciar a candidatura.' : 'Sem vagas disponíveis no momento.';
+    $('vagasList').innerHTML = state.vagas.map(v=>`
+      <button class="vaga" onclick="selectVaga(${v.id})">
+        <img class="vaga-img" src="${v.image || ''}" alt="${v.title}" loading="lazy" onerror="this.style.display='none'">
+        <div class="vaga-head">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div class="vaga-icon">${vagaIcon(v)}</div>
+            <div><h3>${v.title}</h3><div class="area">${v.area}</div></div>
+          </div>
+          <span class="pill">${v.status}</span>
+        </div>
+        <div class="muted" style="font-size:13px;line-height:1.6;margin-top:10px">${v.description}</div>
+        <div class="meta"><span>${v.location}</span><span>${v.vacancies} vaga(s)</span><span>Prazo: ${v.deadlineStart ? `${new Date(v.deadlineStart).toLocaleDateString('pt-PT')} até ${new Date(v.deadline).toLocaleDateString('pt-PT')}` : new Date(v.deadline).toLocaleDateString('pt-PT')}</span></div>
+      </button>`).join('');
+  }catch(e){ $('vagasMsg').textContent=e.message; }
+}
+
+function selectVaga(id){
+  state.selectedVaga = state.vagas.find(v=>v.id===id);
+  if(!state.selectedVaga) return;
+  if(!state.user){ msg('registerMsg','Crie uma conta para continuar. Após o registo, faça login.','ok'); showView('register'); return; }
+  startApply();
+}
+
+async function register(){
+  clearErrs(); msg('registerMsg');
+  const name=$('regName').value.trim(), email=$('regEmail').value.trim(), pass=$('regPass').value, pass2=$('regPass2').value;
+  let ok=true;
+  if(name.length<3){err('regName','Indique o nome completo.');ok=false;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err('regEmail','Email inválido.');ok=false;}
+  if(pass.length<6){err('regPass','Mínimo 6 caracteres.');ok=false;}
+  if(pass!==pass2){err('regPass2','As palavras-passe não coincidem.');ok=false;}
+  if(!ok) return;
+  $('btnRegister').disabled=true;
+  try{
+    await api('/api/auth/register',{method:'POST',body:JSON.stringify({name,email,password:pass})});
+    // after register: ask to login
+    state.user=null; state.token=''; localStorage.removeItem('cp_token'); renderAuthBar();
+    $('regPass').value=''; $('regPass2').value='';
+    showView('login');
+    msg('loginMsg','Conta criada com sucesso. Faça login para continuar.','ok');
+    $('loginEmail').value=email;
+  }catch(e){ msg('registerMsg',e.message,'err'); }
+  finally{ $('btnRegister').disabled=false; }
+}
+
+async function login(){
+  clearErrs(); msg('loginMsg');
+  const email=$('loginEmail').value.trim(), password=$('loginPass').value;
+  let ok=true;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err('loginEmail','Email inválido.');ok=false;}
+  if(!password){err('loginPass','Indique a palavra-passe.');ok=false;}
+  if(!ok) return;
+  $('btnLogin').disabled=true;
+  try{
+    const d=await api('/api/auth/login',{method:'POST',body:JSON.stringify({email,password})});
+    state.token=d.token; state.user=d.user; localStorage.setItem('cp_token',d.token);
+    renderAuthBar();
+    if(state.selectedVaga) startApply(); else showView('vagas');
+  }catch(e){ msg('loginMsg',e.message,'err'); }
+  finally{ $('btnLogin').disabled=false; }
+}
+
+async function logout(){
+  try{ await api('/api/auth/logout',{method:'POST'});}catch{}
+  state.token=''; state.user=null; localStorage.removeItem('cp_token');
+  showView('vagas');
+}
+
+function startApply(){
+  state.step=1; state.maxStep=1; clearErrs(); msg('applyMsg');
+  $('applyTitle').textContent = `Candidatura: ${state.selectedVaga.title}`;
+  $('applySub').textContent = `${state.selectedVaga.area} · ${state.selectedVaga.location}`;
+  if(state.user && state.user.email) $('email').value = state.user.email;
+  renderStepper(); renderStep(); showView('apply');
+}
+function cancelApply(){ showView('vagas'); }
+
+const steps = ['Dados Pessoais','Contactos e Habilitações','Experiência e Motivação','Documentos e Submissão'];
+function renderStepper(){
+  $('stepper').innerHTML = steps.map((s,i)=>{ const n=i+1; const cls=n===state.step?'active':(n<state.step?'done':''); return `<div class="step ${cls}">Fase ${n}<br><span style="font-weight:600">${s}</span></div>`; }).join('');
+}
+function renderStep(){
+  for(let i=1;i<=4;i++) $('step'+i).classList.toggle('hidden', i!==state.step);
+  $('prevBtn').style.visibility = state.step===1 ? 'hidden' : 'visible';
+  $('nextBtn').textContent = state.step===4 ? 'Submeter Candidatura' : 'Próxima Fase';
+  renderStepper();
+  if(state.step===4) fillReview();
+}
+function v(id){ return $(id).value.trim(); }
+function validateStep(n){
+  clearErrs(); let ok=true;
+  const req=(k,cond,m)=>{ if(!cond){err(k,m);ok=false;} };
+  if(n===1){
+    req('fullName', v('fullName').length>=3,'Indique o nome completo.');
+    req('birthDate', !!v('birthDate'),'Indique a data de nascimento.');
+    req('gender', !!v('gender'),'Selecione o género.');
+    req('nationality', v('nationality').length>=2,'Indique a nacionalidade.');
+    req('documentNumber', v('documentNumber').length>=3,'Indique o número do documento.');
+  }
+  if(n===2){
+    req('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')), 'Email inválido.');
+    req('phone', v('phone').replace(/\D/g,'').length>=7, 'Telefone inválido.');
+    req('address', v('address').length>=5, 'Indique a morada.');
+    req('educationLevel', !!v('educationLevel'), 'Selecione as habilitações.');
+  }
+  if(n===3){
+    req('experience', v('experience').length>=10, 'Descreva a experiência (mín. 10 caracteres).');
+    req('motivation', v('motivation').length>=15, 'Descreva a motivação (mín. 15 caracteres).');
+  }
+  if(n===4){
+    req('photoDataUrl', !!state.files.photoDataUrl, 'Carregue a fotografia.');
+    req('idDocumentDataUrl', !!state.files.idDocumentDataUrl, 'Carregue o BI/Passaporte.');
+    req('cvDataUrl', !!state.files.cvDataUrl, 'Carregue o CV.');
+  }
+  return ok;
+}
+function fillReview(){
+  $('reviewBox').innerHTML = `
+    <strong>Vaga:</strong> ${state.selectedVaga.title}<br>
+    <strong>Nome:</strong> ${v('fullName')}<br>
+    <strong>Email:</strong> ${v('email')} · <strong>Telefone:</strong> ${v('phone')}<br>
+    <strong>Documento:</strong> ${$('documentType').value} - ${v('documentNumber')}<br>
+    <strong>Habilitações:</strong> ${v('educationLevel')}<br>
+    <strong>Ficheiros:</strong> ${state.files.photoName||'-'}, ${state.files.idDocumentName||'-'}, ${state.files.cvName||'-'}${state.files.certificatesName?`, ${state.files.certificatesName}`:''}
+  `;
+}
+function nextStep(){
+  msg('applyMsg');
+  if(!validateStep(state.step)){ msg('applyMsg','Preencha corretamente todos os campos obrigatórios desta fase antes de continuar.','err'); return; }
+  if(state.step<4){ state.step++; state.maxStep=Math.max(state.maxStep,state.step); renderStep(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else submitApplication();
+}
+function prevStep(){ if(state.step>1){ state.step--; renderStep(); window.scrollTo({top:0,behavior:'smooth'}); } }
+
+function readFile(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result||'')); r.onerror=()=>rej(new Error('Erro ao ler ficheiro')); r.readAsDataURL(file); }); }
+async function handleFile(inputId, key, nameKey, allowed, maxMb, previewId){
+  const f=$(inputId).files[0]; if(!f) return;
+  err(key,'');
+  if(!allowed.includes(f.type)){ err(key,'Formato inválido.'); $(inputId).value=''; return; }
+  if(f.size>maxMb*1024*1024){ err(key,`Ficheiro excede ${maxMb}MB.`); $(inputId).value=''; return; }
+  const data = await readFile(f);
+  state.files[key]=data; state.files[nameKey]=f.name; $(nameKey).textContent=f.name;
+  if(previewId){ const img=$(previewId); img.src=data; img.classList.remove('hidden'); }
+}
+$('photo').addEventListener('change',()=>handleFile('photo','photoDataUrl','photoName',['image/jpeg','image/png','image/webp'],2,'photoPreview'));
+$('idDocument').addEventListener('change',()=>handleFile('idDocument','idDocumentDataUrl','idDocumentName',['image/jpeg','image/png','image/webp','application/pdf'],5));
+$('cv').addEventListener('change',()=>handleFile('cv','cvDataUrl','cvName',['application/pdf','image/jpeg','image/png','image/webp'],5));
+$('certificates').addEventListener('change',()=>handleFile('certificates','certificatesDataUrl','certificatesName',['application/pdf','image/jpeg','image/png','image/webp'],5));
+
+async function submitApplication(){
+  if(!validateStep(4)) { msg('applyMsg','Preencha os documentos obrigatórios antes de submeter.','err'); return; }
+  $('nextBtn').disabled=true; $('nextBtn').textContent='A submeter...';
+  try{
+    const payload = {
+      vagaId: state.selectedVaga.id, fullName:v('fullName'), birthDate:$('birthDate').value, gender:v('gender'), nationality:v('nationality'),
+      documentType:$('documentType').value, documentNumber:v('documentNumber'), email:v('email'), phone:v('phone'), address:v('address'),
+      educationLevel:$('educationLevel').value, experience:v('experience'), motivation:v('motivation'), ...state.files
+    };
+    await api('/api/candidaturas',{method:'POST',body:JSON.stringify(payload)});
+    showView('success');
+  }catch(e){ msg('applyMsg',e.message,'err'); }
+  finally{ $('nextBtn').disabled=false; $('nextBtn').textContent='Submeter Candidatura'; }
+}
+
+function initHeroSlider(){
+  const slides=[...document.querySelectorAll('.hero-slide')];
+  const dots=[...document.querySelectorAll('.hero-dot')];
+  if(!slides.length) return;
+  let i=0;
+  const go=(n)=>{ i=n; slides.forEach((s,idx)=>s.classList.toggle('active',idx===i)); dots.forEach((d,idx)=>d.classList.toggle('active',idx===i)); };
+  dots.forEach((d,idx)=>d.addEventListener('click',()=>go(idx)));
+  setInterval(()=>go((i+1)%slides.length), 4500);
+}
+(async function init(){ initHeroSlider(); await loadMe(); await loadVagas(); renderAuthBar(); })();
+</script>
+</body>
+</html>

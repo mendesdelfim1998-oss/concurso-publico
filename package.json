@@ -1,0 +1,13 @@
+{
+  "name": "concurso-publico",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.2"
+  }
+}
